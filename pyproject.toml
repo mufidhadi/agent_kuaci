@@ -1,0 +1,13 @@
+[project]
+name = "agent-kuaci"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-adk>=0.5.0",
+    "msgraph-sdk>=1.31.0",
+    "pytanggalmerah>=3.1.1",
+    "python-telegram-bot>=22.1",
+    "qdrant-client[fastembed]>=1.14.2",
+]

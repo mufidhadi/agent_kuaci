@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+    container_name: pariadi_llm-app-1
+    env_file:
+      - .env
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./uv.lock:/app/uv.lock
+      - ./pyproject.toml:/app/pyproject.toml
+      - ./.env:/app/.env
+    restart: unless-stopped
+    # Optional: Explicit network configuration
+#     networks:
+#       - vpn-network
+
+# networks:
+#   vpn-network:
+#     driver: bridge

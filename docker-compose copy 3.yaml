@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  vpn:
+    image: dperson/openvpn-client
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - TZ=Asia/Jakarta
+      - VPN_FILES=client.ovpn
+      - VPN_AUTH=24117696;24117696
+    volumes:
+      - /dev/net:/dev/net:z
+      - ./vpn:/vpn
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp
+    restart: unless-stopped
+    security_opt:
+      - label:disable
+    stdin_open: true
+    tty: true
+    networks:
+      - vpn_network
+
+  app:
+    build:
+      context: .
+    env_file:
+      - .env
+    restart: unless-stopped
+    depends_on:
+      - vpn
+    network_mode: "service:vpn"
+
+networks:
+  vpn_network:
+    name: vpn_network
