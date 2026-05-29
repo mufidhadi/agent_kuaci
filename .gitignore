@@ -8,6 +8,18 @@ wheels/
 
 # Virtual environments
 .venv
+.env
 
-*.env
+# VPN & Secrets
+*.ovpn
+secrets/
+
+# Build & Docs
+_build/
+_static/
+_templates/
+docs/html/
+docs/doctrees/
+
+# Temporary files
 *tes*
